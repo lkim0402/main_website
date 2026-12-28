@@ -18,6 +18,32 @@ export type ProjectStruct = {
 };
 
 export const projectData: ProjectStruct[] = [
+  // ReMind
+  {
+    src: "/project/remind.gif",
+    title: "ReMind",
+    date: "Oct 2026",
+    type: [ProjectType.AI, ProjectType.Robotics],
+    links: [
+      {
+        name: "github",
+        url: "https://github.com/remind-dubhacks/dubhacks-2026",
+      },
+      {
+        name: "devpost",
+        url: "https://dev.to/lkim0402/remind-a-talking-memory-game-companion-with-a-robot-arm-574l",
+      },
+      {
+        name: "yt",
+        url: "https://www.youtube.com/watch?v=g9GPV6Mq0zw",
+      },
+    ],
+    skills: "Gemini Live, Backboard, Tool calling, Robotics (SO-101)",
+    explanation: [
+      "Built ReMind with a 4-person team, a voice companion that guides people with memory loss through memory games using a robot arm. Combined a real-time, tool-calling agent (Gemini Live, Backboard long-term memory) with an SO-101 pick-and-place policy trained from teleoperated demos, winning 2nd Place in the Perceptron Robotics Track and Best Use of Backboard at DubHacks 2026.",
+    ],
+    objectPosition: "center",
+  },
   // agent teamflow
   {
     src: "/project/resolve-demo.gif",

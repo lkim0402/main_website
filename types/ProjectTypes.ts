@@ -6,5 +6,6 @@ export enum ProjectType {
   Game = "game dev",
   Web = "web",
   Research = "research",
+  Robotics = "robotics",
   //   Course = "Course",
 }
