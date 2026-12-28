@@ -51,20 +51,20 @@ export default async function Workshop() {
       {/* Tags */}
       <div className="mt-6">
         <Subtitle title="By Tag" />
-        <div className="microsoftFont flex flex-wrap gap-2 pl-3">
+        <div className="flex flex-wrap gap-2 pl-3 text-sm">
           <Link
             href="/blog/all"
-            className="bg-indigo-400/30 px-2 py-1 transition-colors hover:bg-indigo-400/50"
+            className="bg-indigo-400/15 px-2.5 py-1 text-gray-100 transition-colors hover:bg-indigo-400/40"
           >
-            All ({processedBlogs.length})
+            All <span className="text-indigo-300">{processedBlogs.length}</span>
           </Link>
           {tags.map((tag) => (
             <Link
               key={tag.slug}
               href={`/blog/tag/${tag.slug}`}
-              className="bg-indigo-400/30 px-2 py-1 transition-colors hover:bg-indigo-400/50"
+              className="bg-indigo-400/15 px-2.5 py-1 text-gray-100 transition-colors hover:bg-indigo-400/40"
             >
-              #{tag.name} ({tag.count})
+              {tag.name} <span className="text-indigo-300">{tag.count}</span>
             </Link>
           ))}
         </div>
