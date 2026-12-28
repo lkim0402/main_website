@@ -12,11 +12,11 @@ const navItems = [
   { label: "blog", path: "/blog" },
   { label: "case studies", path: "/case-studies" },
   { label: "guestbook", path: "/guestbook" },
-  {
-    label: "mind💭",
-    path: "https://leejun-obsidian-vault.vercel.app/",
-    external: true,
-  },
+  // {
+  //   label: "mind💭",
+  //   path: "https://leejun-obsidian-vault.vercel.app/",
+  //   external: true,
+  // },
 ];
 
 export function Header() {

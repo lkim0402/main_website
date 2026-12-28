@@ -3,8 +3,29 @@ import { sectionDetails } from "./types";
 
 export const WorkDetails: sectionDetails[] = [
   {
+    org: "TEDxUofW",
+    date: "Oct 2026 - Present",
+    position: ["AI Strategy"],
+    skills: [["Python, Vercel, fine-tuning"]],
+    description: [
+      [
+        <>
+          Building an open-source audio ML tool that flags stutters and
+          disfluencies in raw talk footage.
+        </>,
+        <>
+          Pairing YOLO-Stutter (sound-level - blocks, prolongations) with
+          CrisperWhisper (word-level - fillers, false starts), and building a
+          browser review UI where editors jump to each timestamped flag and
+          confirm or dismiss results.
+        </>,
+      ],
+    ],
+    icon: "/resumeIcons/TEDxIcon.jpeg",
+  },
+  {
     org: "Finda",
-    date: "Feb 2026 - Present",
+    date: "Feb 2026 - Aug 2026",
     position: ["Software Engineering Intern (AI)"],
     skills: [
       ["Python, LangChain, Claude Code, Lambda, Playwright, Jira, SQL, n8n"],
@@ -21,7 +42,11 @@ export const WorkDetails: sectionDetails[] = [
           Code workflow system with custom skills and GitLab automation for
           parallel feature development.
         </>,
-        <Link key="case-studies-link" href="/case-studies?org=Finda" className="textLink underline">
+        <Link
+          key="case-studies-link"
+          href="/case-studies?org=Finda"
+          className="textLink underline"
+        >
           Read case studies →
         </Link>,
       ],

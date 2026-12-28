@@ -5,6 +5,24 @@ import rehypeKatex from "rehype-katex";
 
 const nextConfig: NextConfig = {
   pageExtensions: ["js", "jsx", "md", "mdx", "ts", "tsx"],
+  // Old category pages, replaced by tags
+  redirects: async () => [
+    {
+      source: "/blog/category/devlog/:sub*",
+      destination: "/blog/tag/devlog",
+      permanent: true,
+    },
+    {
+      source: "/blog/category/:category/:sub",
+      destination: "/blog/tag/:sub",
+      permanent: true,
+    },
+    {
+      source: "/blog/category/:category",
+      destination: "/blog/all",
+      permanent: true,
+    },
+  ],
   images: {
     domains: ["res.cloudinary.com", "i.imgur.com", "images.unsplash.com"],
     formats: ["image/avif", "image/webp"],

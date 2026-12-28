@@ -11,17 +11,17 @@ const navItems = [
   { type: "header", label: "projects/devlogs" },
   { label: "project gallery", path: "/projects" },
   { label: "case studies", path: "/case-studies" },
-  { label: "this website", path: "/blog/category/devlog/main-website" },
+  { label: "this website", path: "/blog/tag/devlog" },
   // prob will add emergentmaze, trading bot, trustdrift
 
   // header
   { type: "header", label: "other" },
   { label: "guestbook", path: "/guestbook" },
-  {
-    label: "mind💭",
-    path: "https://leejun-obsidian-vault.vercel.app/",
-    external: true,
-  },
+  // {
+  //   label: "mind💭",
+  //   path: "https://leejun-obsidian-vault.vercel.app/",
+  //   external: true,
+  // },
 ];
 
 export function SideProfile() {

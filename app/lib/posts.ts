@@ -7,8 +7,6 @@ export type FrontMatter = {
   title: string;
   date: string | Date;
   Tags: string[];
-  Category: string;
-  Subcategory?: string;
   project?: string;
   Published: boolean;
   [key: string]: unknown;
@@ -89,6 +87,26 @@ export const getAllPosts = cache((): BlogEntry[] => {
     })
     .filter((b) => b.meta.Published)
     .sort((a, b) => b.actualDate.valueOf() - a.actualDate.valueOf());
+});
+
+export type TagEntry = { name: string; slug: string; count: number };
+
+// Tags used by published posts, most used first.
+export const getAllTags = cache((): TagEntry[] => {
+  const tags = new Map<string, TagEntry>();
+  for (const post of getAllPosts()) {
+    const postTags = new Map(
+      (post.meta.Tags ?? []).map((name) => [slugify(name), name]),
+    );
+    for (const [slug, name] of postTags) {
+      const entry = tags.get(slug) ?? { name, slug, count: 0 };
+      entry.count++;
+      tags.set(slug, entry);
+    }
+  }
+  return [...tags.values()].sort(
+    (a, b) => b.count - a.count || a.name.localeCompare(b.name),
+  );
 });
 
 export const getAllDevlogs = cache((): DevlogEntry[] => {

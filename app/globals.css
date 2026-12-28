@@ -94,6 +94,19 @@ div[data-youtube-video] {
     color: rgb(96, 116, 231);
   }
 
+  strong {
+    color: #ffd9a8; /* peach */
+  }
+
+  em {
+    color: #f5c2e7; /* pink */
+  }
+
+  /* Keep links and headings in their own color */
+  :is(a, h1, h2, h3, h4, h5, h6) :is(strong, em) {
+    color: inherit;
+  }
+
   img {
     margin-top: 0.9rem !important;
     margin-bottom: 0.9rem !important;
@@ -111,6 +124,7 @@ div[data-youtube-video] {
   }
 
   h1 {
+    color: #c7d4f9; /* light periwinkle */
     font-size: 2.25rem;
     font-weight: 700;
     margin-top: 2rem;
@@ -118,21 +132,21 @@ div[data-youtube-video] {
   }
 
   h2 {
-    font-size: 1.875rem;
+    font-size: 1.6875rem;
     font-weight: 600;
     margin-top: 2.25rem;
     margin-bottom: 0.95rem;
   }
 
   h3 {
-    font-size: 1.5rem;
+    font-size: 1.375rem;
     font-weight: 600;
     margin-top: 2rem;
     margin-bottom: 0.75rem;
   }
 
   h4 {
-    font-size: 1.25rem;
+    font-size: 1.1875rem;
     font-weight: 600;
     margin-top: 1.75rem;
     margin-bottom: 0.5rem;

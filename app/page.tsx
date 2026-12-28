@@ -27,12 +27,11 @@ export default function Home() {
             <div>
               Currently I&apos;m:
               <ul className="list-inside list-disc">
-                <li>learning ai engineering & workflows</li>
+                <li>learning ai engineering, workflows, and harnesses</li>
                 <li>
-                  trying game dev (unity c#.. attempting a visual novel style
-                  rpg)
+                  preparing for forward deployed engineering adjacent roles
                 </li>
-                <li>researching AR tech and LLMs at Makeability Lab @ UW</li>
+                <li>building things for fun (app dev, game dev, etc)</li>
               </ul>
             </div>
             <p>
@@ -47,7 +46,7 @@ export default function Home() {
       </section>
 
       {/* Nav guide section */}
-      <section className="mt-5 bg-blue-50/8 px-6 py-7 text-white">
+      {/* <section className="mt-5 bg-blue-50/8 px-6 py-7 text-white">
         <p className="microsoftFont mb-3 text-[1.2rem] font-bold">
           What&apos;s here
         </p>
@@ -84,7 +83,7 @@ export default function Home() {
             {" — "}my obsidian vault, open to the public
           </li>
         </ul>
-      </section>
+      </section> */}
 
       {/* About section*/}
 
@@ -120,7 +119,6 @@ export default function Home() {
             </Link>
             .
           </li>
-          <li>More thoughts about documentation (2/12/26)</li>
         </ul>
       </section>
     </div>

@@ -4,7 +4,9 @@ import remarkMath from "remark-math";
 import rehypeKatex from "rehype-katex";
 import BackButton from "components/BackButton";
 import ImageGrid from "components/ImageGrid";
-import { getPostContent } from "../../lib/posts";
+import YouTube from "components/YouTube";
+import Link from "next/link";
+import { getPostContent, slugify } from "../../lib/posts";
 
 const options = {
   mdxOptions: {
@@ -15,6 +17,7 @@ const options = {
 
 const components = {
   ImageGrid,
+  YouTube,
 };
 
 export default async function Post({
@@ -53,15 +56,16 @@ export default async function Post({
               day: "numeric",
             })}
           </span>
-          <div className="space-x-[0.5rem]">
-            {frontMatter.Tags.map((el: string) => {
+          <div className="flex flex-wrap gap-2">
+            {(frontMatter.Tags ?? []).map((el: string) => {
               return (
-                <span
-                  className="bg-indigo-400/30 px-[0.35rem] py-[0.375rem]"
+                <Link
+                  href={`/blog/tag/${slugify(el)}`}
+                  className="bg-indigo-400/30 px-[0.35rem] py-[0.375rem] transition-colors hover:bg-indigo-400/50"
                   key={el}
                 >
                   #{el}
-                </span>
+                </Link>
               );
             })}
           </div>
