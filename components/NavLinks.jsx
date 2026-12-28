@@ -8,7 +8,7 @@ const navItems = [
   { label: "resume", path: "/resume" },
   { label: "blog", path: "/blog" },
   // header
-  { type: "header", label: "projects/devlogs" },
+  { type: "header", label: "projects" },
   { label: "project gallery", path: "/projects" },
   { label: "case studies", path: "/case-studies" },
   // prob will add emergentmaze, trading bot, trustdrift
