@@ -17,7 +17,7 @@ export default function YouTube({ id, title }: YouTubeProps) {
   };
 
   return (
-    <div className="relative my-6 aspect-video w-full max-w-xl overflow-hidden bg-black">
+    <div className="relative mx-auto my-6 aspect-video w-full max-w-xl overflow-hidden bg-black">
       {playing ? (
         <iframe
           className="absolute inset-0 h-full w-full"

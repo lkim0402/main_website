@@ -4,6 +4,7 @@ import remarkMath from "remark-math";
 import rehypeKatex from "rehype-katex";
 import BackButton from "components/BackButton";
 import ImageGrid from "components/ImageGrid";
+import Img from "components/Img";
 import YouTube from "components/YouTube";
 import Link from "next/link";
 import { getPostContent, slugify } from "../../lib/posts";
@@ -17,6 +18,7 @@ const options = {
 
 const components = {
   ImageGrid,
+  Img,
   YouTube,
 };
 
