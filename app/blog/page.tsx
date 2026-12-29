@@ -10,7 +10,7 @@ export default async function Workshop() {
 
   const postCounts = processedBlogs.reduce(
     (acc, blog) => {
-      const year = blog.actualDate.getFullYear().toString();
+      const year = blog.actualDate.getUTCFullYear().toString();
       acc[year] = (acc[year] || 0) + 1;
       return acc;
     },

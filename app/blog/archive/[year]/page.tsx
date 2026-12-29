@@ -10,7 +10,7 @@ export default async function YearPage({
 }) {
   const { year } = await params;
   const processedBlogs = getAllPosts().filter(
-    (blog) => blog.actualDate.getFullYear().toString() === year,
+    (blog) => blog.actualDate.getUTCFullYear().toString() === year,
   );
 
   return (

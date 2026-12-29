@@ -1,5 +1,6 @@
 import { MDXRemote } from "next-mdx-remote/rsc";
 import rehypeHighlight from "rehype-highlight";
+import remarkGfm from "remark-gfm";
 import remarkMath from "remark-math";
 import rehypeKatex from "rehype-katex";
 import BackButton from "components/BackButton";
@@ -7,11 +8,11 @@ import ImageGrid from "components/ImageGrid";
 import Img from "components/Img";
 import YouTube from "components/YouTube";
 import Link from "next/link";
-import { getPostContent, slugify } from "../../lib/posts";
+import { getPostContent, parsePostDate, slugify } from "../../lib/posts";
 
 const options = {
   mdxOptions: {
-    remarkPlugins: [remarkMath],
+    remarkPlugins: [remarkGfm, remarkMath],
     rehypePlugins: [rehypeHighlight, rehypeKatex],
   },
 };
@@ -52,10 +53,11 @@ export default async function Post({
                 d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"
               />
             </svg>
-            {new Date(frontMatter.date).toLocaleDateString("en-US", {
+            {parsePostDate(frontMatter.date).toLocaleDateString("en-US", {
               year: "numeric",
               month: "long",
               day: "numeric",
+              timeZone: "UTC",
             })}
           </span>
           <div className="flex flex-wrap gap-2">

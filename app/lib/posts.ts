@@ -46,11 +46,20 @@ export type CaseStudyEntry = {
   meta: CaseStudyFrontMatter;
 };
 
+// Reads "2026-12-27" or "2026/12/27" as that calendar day in UTC, so the
+// displayed date doesn't depend on the machine's time zone
+export function parsePostDate(date: string | Date) {
+  const match =
+    typeof date === "string" &&
+    date.match(/^(\d{4})[-/](\d{1,2})[-/](\d{1,2})$/);
+  if (!match) return new Date(date);
+  return new Date(Date.UTC(+match[1], +match[2] - 1, +match[3]));
+}
+
 export function formatDate(date: Date) {
-  const d = new Date(date);
-  const month = String(d.getMonth() + 1).padStart(2, "0");
-  const day = String(d.getDate()).padStart(2, "0");
-  return [d.getFullYear(), month, day].join("/");
+  const month = String(date.getUTCMonth() + 1).padStart(2, "0");
+  const day = String(date.getUTCDate()).padStart(2, "0");
+  return [date.getUTCFullYear(), month, day].join("/");
 }
 
 export const slugify = (text: string) =>
@@ -82,7 +91,7 @@ export const getAllPosts = cache((): BlogEntry[] => {
       const slug = rel.replace(/\.mdx$/, "");
       const { data } = matter(fs.readFileSync(fullPath, "utf8"));
       const meta = data as FrontMatter;
-      const actualDate = new Date(meta.date);
+      const actualDate = parsePostDate(meta.date);
       return { slug, formattedDate: formatDate(actualDate), actualDate, meta };
     })
     .filter((b) => b.meta.Published)
@@ -119,7 +128,7 @@ export const getAllDevlogs = cache((): DevlogEntry[] => {
       const meta = data as FrontMatter;
       if (meta.Published === false) return null;
       const actualDate = meta.date
-        ? new Date(meta.date)
+        ? parsePostDate(meta.date)
         : fs.statSync(fullPath).mtime;
       return {
         slug,
@@ -176,7 +185,8 @@ export const getAllCaseStudies = cache((): CaseStudyEntry[] => {
     .filter((c): c is CaseStudyEntry => c !== null)
     .sort(
       (a, b) =>
-        new Date(b.meta.date).valueOf() - new Date(a.meta.date).valueOf(),
+        parsePostDate(b.meta.date).valueOf() -
+        parsePostDate(a.meta.date).valueOf(),
     );
 });
 
